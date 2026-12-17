@@ -69,12 +69,125 @@
             border-radius: 6px;
         }
 
+        /* ---------- Nav ---------- */
+
+        .nav {
+            max-width: 1244px;
+            margin: 0 auto;
+            padding: 22px 32px;
+            display: grid;
+            grid-template-columns: 1fr auto 1fr;
+            align-items: center;
+            gap: 12px 32px;
+        }
+
+        .nav a {
+            color: var(--ink);
+            text-decoration: none;
+            white-space: nowrap;
+        }
+
+        .brand {
+            justify-self: start;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-family: 'Caprasimo', 'Cooper Black', Georgia, serif;
+            font-size: 1.3rem;
+            line-height: 1;
+        }
+
+        .brand img {
+            width: 40px;
+            height: 40px;
+        }
+
+        .nav ul {
+            list-style: none;
+            display: flex;
+            gap: 8px;
+        }
+
+        .nav li a {
+            display: block;
+            padding: 9px 16px;
+            font-size: 1.02rem;
+            font-weight: 500;
+            line-height: 1.5;
+            border-radius: 999px;
+        }
+
+        .nav li a:hover {
+            background: rgba(42, 36, 20, 0.08);
+        }
+
+        .nav li a[aria-current] {
+            background: var(--amber);
+        }
+
+        .nav .chat {
+            justify-self: end;
+            padding: 8px 20px 10px;
+            font-family: 'Caprasimo', 'Cooper Black', Georgia, serif;
+            font-size: 1.02rem;
+            line-height: 1.4;
+            background: #FFFBEF;
+            border: 3px solid var(--ink);
+            border-radius: 999px;
+            box-shadow: 0 4px 0 var(--ink);
+            transition: transform 0.15s ease, box-shadow 0.15s ease;
+        }
+
+        .nav .chat:hover {
+            transform: translateY(2px);
+            box-shadow: 0 2px 0 var(--ink);
+        }
+
+        .nav .chat:active {
+            transform: translateY(4px);
+            box-shadow: 0 0 0 var(--ink);
+        }
+
+        @media (max-width: 820px) {
+            .nav {
+                grid-template-columns: minmax(0, 1fr) auto;
+                gap: 8px 12px;
+                padding: 14px 22px 8px;
+            }
+
+            .brand img {
+                display: none;
+            }
+
+            .nav .chat {
+                padding: 6px 16px 8px;
+                font-size: 0.98rem;
+            }
+
+            .nav ul {
+                grid-row: 2;
+                grid-column: 1 / -1;
+                justify-content: space-between;
+                gap: 4px;
+                margin: 0 -14px;
+            }
+
+            .nav li a {
+                padding: 10px 14px;
+                font-size: 1rem;
+            }
+
+            .brand {
+                font-size: 1.2rem;
+            }
+        }
+
         /* ---------- Hero ---------- */
 
         .hero {
             max-width: 1244px;
             margin: 0 auto;
-            padding: 48px 32px 128px;
+            padding: 24px 32px 128px;
             display: grid;
             grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
             grid-template-areas: "copy mark";
@@ -101,7 +214,7 @@
         }
 
         .howdy {
-            font-size: clamp(5.5rem, 15vw, 11.5rem);
+            font-size: min(22.5vw, clamp(5.5rem, 15vw, 11.5rem));   /* the 22.5vw cap keeps it inside small phones */
             line-height: 1;
             margin: 0 0 12px -0.03em;
             color: var(--ink);
@@ -156,7 +269,8 @@
 
         .links {
             display: flex;
-            gap: 20px;
+            flex-wrap: wrap;
+            gap: 8px 20px;
         }
 
         .text-link {
@@ -312,7 +426,7 @@
             outline-color: var(--amber);
         }
 
-        /* ---------- Other musings ---------- */
+        /* ---------- Projects ---------- */
 
         .made {
             max-width: 1244px;
@@ -537,6 +651,15 @@
     </style>
 </head>
 <body>
+    <nav class="nav" aria-label="Main">
+        <a class="brand" href="/"><img src="/favicon.png" alt="" width="40" height="40">Whiskey Danger</a>
+        <ul>
+            <li><a href="#help">How I help</a></li>
+            <li><a href="#projects">Projects</a></li>
+        </ul>
+        <a class="chat" href="mailto:howdy@whiskeydanger.com">Let's chat</a>
+    </nav>
+
     <main>
         <header class="hero">
             <div class="hero-mark">
@@ -558,7 +681,7 @@
             </div>
         </header>
 
-        <section class="arc" aria-labelledby="arc-h">
+        <section class="arc" id="help" aria-labelledby="arc-h">
             <div class="arc-inner">
                 <div class="arc-head" data-reveal>
                     <h2 id="arc-h">Where I can help</h2>
@@ -603,9 +726,9 @@
             </div>
         </section>
 
-        <section class="made" aria-labelledby="made-h">
+        <section class="made" id="projects" aria-labelledby="made-h">
             <div data-reveal>
-            <h2 id="made-h">Other musings</h2>
+            <h2 id="made-h">Projects</h2>
             <ul class="work-list">
                 <li>
                     <a class="work-item" href="/pacachat/">
