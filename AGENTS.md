@@ -5,10 +5,11 @@ This is the Whiskey Danger studio site at whiskeydanger.com. It's a plain static
 ## Layout
 
 ```
-index.html                 Homepage: consulting pitch, then the "Other musings" project list
+index.html                 Homepage: nav, consulting pitch, then the Projects list
 whiskey-danger-logo.png
 favicon.png, apple-touch-icon.png, og.png   Homepage icons and link-preview image
 CNAME                      whiskeydanger.com. Don't change it.
+_musings/                  Blog templates and instructions. Not served, not linked yet.
 <project>/
   index.html               Project landing page, served at /<project>/
   privacy.html             Privacy policy, if the project is an app
@@ -36,7 +37,7 @@ CNAME                      whiskeydanger.com. Don't change it.
 
 4. **Add a privacy policy for apps** at `<slug>/privacy.html`. App Store listings link to this URL, so don't move it after the app ships. Update its "Last Updated" date whenever the content changes.
 
-5. **List it on the homepage.** In `index.html`, add an `<li>` to `.work-list` under "Other musings":
+5. **List it on the homepage.** In `index.html`, add an `<li>` to `.work-list` under "Projects":
 
    ```html
    <li>
@@ -50,6 +51,10 @@ CNAME                      whiskeydanger.com. Don't change it.
    For a project that isn't live yet, use a `<div class="work-item soon">` instead of the link and put `<span class="soon-tag">Coming soon</span>` after the name and description (it sits in the card's top-right corner), like the Venn card. Swap it for a link when the page ships.
 
    The card styles already exist, so don't add new CSS for a single project. The `img` has a blue (`#007AFF`) background by default. If the new icon needs a different background, add an inline `style="background: ..."` on that `img`.
+
+## Publishing to Musings (the blog)
+
+Musings is hidden until Jake has a first piece. When he gives you a page or Markdown to publish, follow `_musings/README.md`.
 
 ## Checking your work
 
@@ -67,4 +72,4 @@ Check:
 
 ## Shipping
 
-Pushing to `main` deploys the site, usually within a minute. Keep commits small and descriptive, for example `Add <Project> landing page` and then `Homepage: add <Project> to Other musings`.
+Pushing to `main` deploys the site, usually within a minute. Keep commits small and descriptive, for example `Add <Project> landing page` and then `Homepage: add <Project> to Projects`.

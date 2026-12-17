@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Musings: Whiskey Danger</title>
+    <meta name="description" content="What I'm building, how AI plays out inside real companies, and whatever else is on my mind.">
+    <meta name="theme-color" content="#F7F2E6">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Musings">
+    <meta property="og:description" content="What I'm building, how AI plays out inside real companies, and whatever else is on my mind.">
+    <meta property="og:image" content="https://whiskeydanger.com/og.png">
+    <meta property="og:url" content="https://whiskeydanger.com/musings/">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" href="/favicon.png">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caprasimo&family=Schibsted+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --cream: #F7F2E6;
+            --ink: #2A2414;
+            --barrel: #2B1B10;
+            --barrel-deep: #170E07;
+            --amber: #F2B347;
+            --amber-deep: #C9761E;
+            --cherry: #E24E46;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Schibsted Grotesk', system-ui, sans-serif;
+            font-size: 1.125rem;
+            line-height: 1.6;
+            color: var(--ink);
+            background: var(--cream);
+            -webkit-font-smoothing: antialiased;
+        }
+
+        h1,
+        h2,
+        h3 {
+            font-family: 'Caprasimo', 'Cooper Black', Georgia, serif;
+            font-weight: 400;
+        }
+
+        a:focus-visible {
+            outline: 3px solid var(--amber-deep);
+            outline-offset: 4px;
+            border-radius: 6px;
+        }
+
+        /* ---------- Nav ---------- */
+
+        .nav {
+            max-width: 1244px;
+            margin: 0 auto;
+            padding: 22px 32px;
+            display: grid;
+            grid-template-columns: 1fr auto 1fr;
+            align-items: center;
+            gap: 12px 32px;
+        }
+
+        .nav a {
+            color: var(--ink);
+            text-decoration: none;
+            white-space: nowrap;
+        }
+
+        .brand {
+            justify-self: start;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-family: 'Caprasimo', 'Cooper Black', Georgia, serif;
+            font-size: 1.3rem;
+            line-height: 1;
+        }
+
+        .brand img {
+            width: 40px;
+            height: 40px;
+        }
+
+        .nav ul {
+            list-style: none;
+            display: flex;
+            gap: 8px;
+        }
+
+        .nav li a {
+            display: block;
+            padding: 9px 16px;
+            font-size: 1.02rem;
+            font-weight: 500;
+            line-height: 1.5;
+            border-radius: 999px;
+        }
+
+        .nav li a:hover {
+            background: rgba(42, 36, 20, 0.08);
+        }
+
+        .nav li a[aria-current] {
+            background: var(--amber);
+        }
+
+        .nav .chat {
+            justify-self: end;
+            padding: 8px 20px 10px;
+            font-family: 'Caprasimo', 'Cooper Black', Georgia, serif;
+            font-size: 1.02rem;
+            line-height: 1.4;
+            background: #FFFBEF;
+            border: 3px solid var(--ink);
+            border-radius: 999px;
+            box-shadow: 0 4px 0 var(--ink);
+            transition: transform 0.15s ease, box-shadow 0.15s ease;
+        }
+
+        .nav .chat:hover {
+            transform: translateY(2px);
+            box-shadow: 0 2px 0 var(--ink);
+        }
+
+        .nav .chat:active {
+            transform: translateY(4px);
+            box-shadow: 0 0 0 var(--ink);
+        }
+
+        @media (max-width: 820px) {
+            .nav {
+                grid-template-columns: minmax(0, 1fr) auto;
+                gap: 8px 12px;
+                padding: 14px 22px 8px;
+            }
+
+            .brand img {
+                display: none;
+            }
+
+            .nav .chat {
+                padding: 6px 16px 8px;
+                font-size: 0.98rem;
+            }
+
+            .nav ul {
+                grid-row: 2;
+                grid-column: 1 / -1;
+                justify-content: space-between;
+                gap: 4px;
+                margin: 0 -14px;
+            }
+
+            .nav li a {
+                padding: 10px 14px;
+                font-size: 1rem;
+            }
+
+            .brand {
+                font-size: 1.2rem;
+            }
+        }
+
+        /* ---------- Musings ---------- */
+
+        .lead {
+            display: grid;
+            grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+            gap: 48px;
+            align-items: center;
+            color: var(--ink);
+            text-decoration: none;
+        }
+
+        .art {
+            display: block;
+            overflow: hidden;
+            border: 3px solid var(--ink);
+            border-radius: 18px;
+            box-shadow: 0 6px 0 var(--ink);
+            transition: transform 0.15s ease, box-shadow 0.15s ease;
+        }
+
+        .art img {
+            display: block;
+            width: 100%;
+            height: auto;
+        }
+
+        .lead.no-art {
+            display: block;
+        }
+
+        .lead:hover .art {
+            transform: translateY(3px);
+            box-shadow: 0 3px 0 var(--ink);
+        }
+
+        .lead h3,
+        .lead h2 {
+            font-size: clamp(1.45rem, 2.2vw, 1.75rem);
+            line-height: 1.15;
+            margin: 0 0 10px;
+            text-wrap: balance;
+        }
+
+        .lead p {
+            font-size: 1rem;
+            max-width: 38ch;
+        }
+
+        .lead .when {
+            margin-top: 12px;
+        }
+
+        .when {
+            display: block;
+            font-size: 0.875rem;
+            color: #6B6250;
+        }
+
+        .pieces {
+            list-style: none;
+            margin-top: 48px;
+            border-top: 2px dotted rgba(42, 36, 20, 0.35);
+        }
+
+        .pieces li {
+            border-bottom: 2px dotted rgba(42, 36, 20, 0.35);
+        }
+
+        .piece {
+            display: grid;
+            grid-template-columns: 150px minmax(0, 1fr) auto;
+            gap: 4px 32px;
+            align-items: baseline;
+            padding: 18px 0 20px;
+            font-size: 1rem;
+            color: var(--ink);
+            text-decoration: none;
+        }
+
+        .piece b {
+            display: block;
+            font-family: 'Caprasimo', 'Cooper Black', Georgia, serif;
+            font-weight: 400;
+            font-size: 1.15rem;
+            line-height: 1.35;
+        }
+
+        .piece:hover b,
+        .lead:hover h3,
+        .lead:hover h2 {
+            text-decoration: underline;
+            text-decoration-color: var(--amber-deep);
+            text-decoration-thickness: 3px;
+            text-underline-offset: 5px;
+        }
+
+        @media (max-width: 820px) {
+            .lead {
+                grid-template-columns: minmax(0, 1fr);
+                gap: 26px;
+            }
+
+            .piece {
+                grid-template-columns: minmax(0, 1fr);
+            }
+        }
+
+        .index {
+            max-width: 1244px;
+            margin: 0 auto;
+            padding: 40px 32px 120px;
+        }
+
+        .index h1 {
+            font-size: clamp(2.3rem, 4.5vw, 3.2rem);
+            line-height: 1.05;
+        }
+
+        .index > p {
+            font-size: 1.0625rem;
+            margin: 10px 0 36px;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            * {
+                transition: none !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="nav" aria-label="Main">
+        <a class="brand" href="/"><img src="/favicon.png" alt="" width="40" height="40">Whiskey Danger</a>
+        <ul>
+            <li><a href="/#help">How I help</a></li>
+            <li><a href="/musings/" aria-current="page">Musings</a></li>
+            <li><a href="/#projects">Projects</a></li>
+        </ul>
+        <a class="chat" href="mailto:howdy@whiskeydanger.com">Let's chat</a>
+    </nav>
+
+    <main class="index">
+        <h1>Musings</h1>
+        <p>What I'm building, how AI plays out inside real companies, and whatever else is on my mind.</p>
+        <a class="lead" href="/musings/PIECE-SLUG/">
+            <span class="art"><img src="/musings/PIECE-SLUG/art.svg" alt="ART DESCRIPTION" width="640" height="400"></span>
+            <div>
+                <h2>PIECE TITLE</h2>
+                <p>ONE LINE ABOUT IT</p>
+                <span class="when">MONTH YEAR, N min read</span>
+            </div>
+        </a>
+    </main>
+</body>
+</html>

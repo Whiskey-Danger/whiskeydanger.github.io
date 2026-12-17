@@ -1,0 +1,169 @@
+<!-- Three snippets for the homepage (/index.html). See README.md for when to add them. -->
+
+<!-- 1. In the nav, between "How I help" and "Projects" -->
+            <li><a href="/musings/">Musings</a></li>
+
+<!-- 2. In <main>, just before <section class="made" id="projects"> -->
+        <section class="musings" aria-labelledby="musings-h">
+            <div data-reveal>
+                <div class="musings-head">
+                    <h2 id="musings-h">Musings</h2>
+                    <a class="text-link" href="/musings/">All musings</a>
+                </div>
+                <a class="lead" href="/musings/PIECE-SLUG/">
+                    <span class="art"><img src="/musings/PIECE-SLUG/art.svg" alt="ART DESCRIPTION" width="640" height="400"></span>
+                    <div>
+                        <h3>PIECE TITLE</h3>
+                        <p>ONE LINE ABOUT IT</p>
+                        <span class="when">MONTH YEAR, N min read</span>
+                    </div>
+                </a>
+            </div>
+        </section>
+
+<!-- 3. In <style>, just before the "Projects" comment. Copy only the rules, not the style tags. -->
+<style>
+        /* ---------- Musings ---------- */
+
+        .musings {
+            max-width: 1244px;
+            margin: 0 auto;
+            padding: 96px 32px 24px;
+        }
+
+        .musings-head {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: baseline;
+            justify-content: space-between;
+            gap: 8px 32px;
+            margin-bottom: 36px;
+        }
+
+        .musings h2 {
+            font-size: clamp(1.9rem, 3vw, 2.3rem);
+            line-height: 1.1;
+        }
+
+        .lead {
+            display: grid;
+            grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+            gap: 48px;
+            align-items: center;
+            color: var(--ink);
+            text-decoration: none;
+        }
+
+        .art {
+            display: block;
+            overflow: hidden;
+            border: 3px solid var(--ink);
+            border-radius: 18px;
+            box-shadow: 0 6px 0 var(--ink);
+            transition: transform 0.15s ease, box-shadow 0.15s ease;
+        }
+
+        .art img {
+            display: block;
+            width: 100%;
+            height: auto;
+        }
+
+        .lead.no-art {
+            display: block;
+        }
+
+        .lead:hover .art {
+            transform: translateY(3px);
+            box-shadow: 0 3px 0 var(--ink);
+        }
+
+        .lead h3,
+        .lead h2 {
+            font-size: clamp(1.45rem, 2.2vw, 1.75rem);
+            line-height: 1.15;
+            margin: 0 0 10px;
+            text-wrap: balance;
+        }
+
+        .lead p {
+            font-size: 1rem;
+            max-width: 38ch;
+        }
+
+        .lead .when {
+            margin-top: 12px;
+        }
+
+        .when {
+            display: block;
+            font-size: 0.875rem;
+            color: #6B6250;
+        }
+
+        .pieces {
+            list-style: none;
+            margin-top: 48px;
+            border-top: 2px dotted rgba(42, 36, 20, 0.35);
+        }
+
+        .pieces li {
+            border-bottom: 2px dotted rgba(42, 36, 20, 0.35);
+        }
+
+        .piece {
+            display: grid;
+            grid-template-columns: 150px minmax(0, 1fr) auto;
+            gap: 4px 32px;
+            align-items: baseline;
+            padding: 18px 0 20px;
+            font-size: 1rem;
+            color: var(--ink);
+            text-decoration: none;
+        }
+
+        .piece b {
+            display: block;
+            font-family: 'Caprasimo', 'Cooper Black', Georgia, serif;
+            font-weight: 400;
+            font-size: 1.15rem;
+            line-height: 1.35;
+        }
+
+        .piece:hover b,
+        .lead:hover h3,
+        .lead:hover h2 {
+            text-decoration: underline;
+            text-decoration-color: var(--amber-deep);
+            text-decoration-thickness: 3px;
+            text-underline-offset: 5px;
+        }
+
+        .stage-read {
+            margin-top: 14px;
+            padding-left: 18px;
+        }
+
+        .stage-read a {
+            color: var(--cream);
+            font-weight: 500;
+            text-decoration-color: var(--amber);
+            text-decoration-thickness: 2px;
+            text-underline-offset: 4px;
+        }
+
+        @media (max-width: 820px) {
+            .musings {
+                padding: 72px 22px 8px;
+            }
+
+            .lead {
+                grid-template-columns: minmax(0, 1fr);
+                gap: 26px;
+            }
+
+            .piece {
+                grid-template-columns: minmax(0, 1fr);
+            }
+        }
+</style>
